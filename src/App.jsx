@@ -1,5 +1,4 @@
-import { useState } from "react";
-import useJobs from "./hooks/useJobs";
+import { useState, useEffect } from "react";
 import JobCard from "./components/JobCard";
 import "./App.css"
 import TextField from "@mui/material/TextField"
@@ -12,8 +11,21 @@ import { Container, Typography } from "@mui/material";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
+import { useSelector, useDispatch } from "react-redux";
+import { fetchJobs,addNewJob, updateExistingJob, deleteExistingJob } from "./features/jobs/jobsThunk"; 
 
 function App() {
+
+
+const dispatch = useDispatch();
+
+const { jobs, loading, error } =
+  useSelector((state) => state.jobs);
+
+
+useEffect(() => {
+  dispatch(fetchJobs());
+}, [dispatch]);
 
   const [job, setJob] = useState({
   company: "",
@@ -41,15 +53,6 @@ const showSnackbar = (
   });
 };
 
-const {
-  jobs,
-  loading,
-  error,
-  fetchJobs,
-  deleteJobFromServer,
-  addJobToServer,
-  updateJobOnServer
-} = useJobs();
 
 
 const handleAddJob =async () => {
@@ -64,13 +67,15 @@ showSnackbar(
   if (editId !== null) {
    
     try {
-  await updateJobOnServer(
-    editId,
-    {
+ await dispatch(
+  updateExistingJob({
+    id: editId,
+    updatedJob: {
       id: editId,
       ...job,
-    }
-  );
+    },
+  })
+).unwrap();
 
   showSnackbar("Job updated successfully!");
   setEditId(null);
@@ -88,7 +93,9 @@ showSnackbar(
   
 };
    try {
-  await addJobToServer(newJob);
+await dispatch(
+  addNewJob(newJob)
+).unwrap();
 showSnackbar("Job added successfully!")
 } catch (error) {
   console.log(error);
@@ -108,7 +115,7 @@ showSnackbar("Something went wrong!","error")
 
 
 const handleEdit = (jobToEdit) => {
-  setJob({
+      setJob({
     company: jobToEdit.company,
     role: jobToEdit.role,
     status: jobToEdit.status,
@@ -119,15 +126,22 @@ const handleEdit = (jobToEdit) => {
 
 const handleDelete = async (id) => {
   try {
-    await deleteJobFromServer(id);
-    showSnackbar("Job deleted successfully!")
-  } catch{
-   showSnackbar(
-  "Failed to delete job",
-  "error"
-);
+    await dispatch(
+      deleteExistingJob(id)
+    ).unwrap();
+
+    showSnackbar(
+      "Job deleted successfully!"
+    );
+  } catch {
+    showSnackbar(
+      "Failed to delete job",
+      "error"
+    );
   }
 };
+
+
 
 const filteredJobs= jobs.filter((currentJob)=>{
 
@@ -148,7 +162,7 @@ if (error) {
       <h2>{error}</h2>
 
       <Button variant="contained" color="primary"
-       onClick={fetchJobs}>
+       onClick={() => dispatch(fetchJobs())}>
         Retry
       </Button>
     </div>
