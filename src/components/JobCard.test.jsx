@@ -45,12 +45,17 @@ describe("JobCard", () => {
     ).toBeInTheDocument();
 
     expect(
-      screen.getByText("Frontend Developer")
+      screen.getByText("Role: Frontend Developer")
     ).toBeInTheDocument();
 
     expect(
       screen.getByText("Interview")
     ).toBeInTheDocument();
+
+    expect(screen.getByText(/Applied:/)).toHaveTextContent("Not set");
+    expect(screen.getByText(/Last updated:/)).toHaveTextContent("Not scheduled");
+    expect(screen.getByText(/Interview:/)).toHaveTextContent("Not scheduled");
+    expect(screen.getByText("No notes added yet.")).toBeInTheDocument();
   });
 
   test("calls onEdit when Edit button is clicked", async () => {
@@ -152,6 +157,37 @@ expect(handleDelete).toHaveBeenCalledTimes(1);
 expect(handleDelete).toHaveBeenCalledWith(job.id);
 
 
+});
+
+test("supports optional drag handlers", () => {
+  const job = {
+    id: 1,
+    company: "Google",
+    role: "Frontend Developer",
+    status: "Interview",
+  };
+  const handleDragStart = vi.fn();
+  const handleDragEnd = vi.fn();
+
+  render(
+    <JobCard
+      job={job}
+      onDelete={() => {}}
+      onEdit={() => {}}
+      draggable
+      onDragStart={handleDragStart}
+      onDragEnd={handleDragEnd}
+    />
+  );
+
+  const card = screen.getByRole("heading", { name: "Google" }).closest("[draggable]");
+  expect(card).toHaveAttribute("draggable", "true");
+
+  card.dispatchEvent(new Event("dragstart", { bubbles: true }));
+  card.dispatchEvent(new Event("dragend", { bubbles: true }));
+
+  expect(handleDragStart).toHaveBeenCalledWith(job);
+  expect(handleDragEnd).toHaveBeenCalledTimes(1);
 });
 
 });

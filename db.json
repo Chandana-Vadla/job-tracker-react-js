@@ -4,25 +4,45 @@
       "id": "2tBQ0xVsdGA",
       "company": "microsoft",
       "role": "eng3",
-      "status": "Selected"
+      "status": "Selected",
+      "notes": "Reached final round through a referral.",
+      "applicationDate": "2026-09-12",
+      "interviewAt": "2026-09-20T10:30",
+      "createdAt": "2026-09-12T14:00:00.000Z",
+      "updatedAt": "2026-09-22T17:30:00.000Z"
     },
     {
       "id": "NG-R6sOCZLk",
       "company": "apple",
       "role": "eng4",
-      "status": "Selected"
+      "status": "Selected",
+      "notes": "Offer accepted pending background verification.",
+      "applicationDate": "2026-09-05",
+      "interviewAt": "2026-09-16T13:00",
+      "createdAt": "2026-09-05T09:15:00.000Z",
+      "updatedAt": "2026-09-25T11:00:00.000Z"
     },
     {
       "id": "-IQf6E5Ecfc",
       "company": "google",
       "role": "eng1",
-      "status": "Interview"
+      "status": "Interview",
+      "notes": "System design round scheduled with hiring manager.",
+      "applicationDate": "2026-09-28",
+      "interviewAt": "2026-10-06T15:00",
+      "createdAt": "2026-09-28T08:45:00.000Z",
+      "updatedAt": "2026-10-01T19:20:00.000Z"
     },
     {
       "id": "o_gp0uFH_6M",
       "company": "netflix",
       "role": "eng5",
-      "status": "Rejected"
+      "status": "Rejected",
+      "notes": "Closed after recruiter screen, keep profile for future roles.",
+      "applicationDate": "2026-08-30",
+      "interviewAt": "",
+      "createdAt": "2026-08-30T12:20:00.000Z",
+      "updatedAt": "2026-09-10T16:05:00.000Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
